@@ -9,11 +9,9 @@ import res3 from "../public/restaurant3.png";
 import res4 from "../public/restaurant4.png";
 import map1 from "../public/Map.png";
 
-/* ================== LANGUAGE CONTEXT ================== */
 const LanguageContext = createContext();
 const useLang = () => useContext(LanguageContext);
 
-/* ================== TRANSLATIONS ================== */
 const translations = {
   en: {
     login: "Log in",
@@ -71,7 +69,6 @@ const translations = {
   },
 };
 
-/* ================== HOME (ПЕРЕВОДИТСЯ) ================== */
 function Home() {
   const { lang, setLang } = useLang();
   const t = (key) => translations[lang][key];
@@ -79,7 +76,6 @@ function Home() {
 
   return (
     <div className="app">
-      {/* HEADER */}
       <header className="header">
         <div className="logo">
           <Link to="/" style={{ textDecoration: "none", color: "inherit", fontSize: 25 }}>
@@ -111,7 +107,6 @@ function Home() {
         </div>
       </header>
 
-      {/* SIDEBAR (НЕ ПЕРЕВОДИМ, ПО ТВОЕМУ ТРЕБОВАНИЮ) */}
       <div
         style={{
           position: "fixed",
@@ -137,7 +132,6 @@ function Home() {
         </ul>
       </div>
 
-      {/* HERO */}
       <section className="hero">
         <div className="hero-content">
           <h1>{t("heroTitle")}</h1>
@@ -149,7 +143,6 @@ function Home() {
         <img className="hero-image" src={salad} alt="salad" />
       </section>
 
-      {/* FEATURES */}
       <section className="features">
         <div className="feature">{t("feature1")}</div>
         <div className="feature">{t("feature2")}</div>
@@ -157,7 +150,6 @@ function Home() {
         <div className="feature">{t("feature4")}</div>
       </section>
 
-      {/* RESTAURANTS */}
       <section className="section">
         <div className="section-header">
           <h2>{t("restaurants")}</h2>
@@ -172,7 +164,6 @@ function Home() {
         </div>
       </section>
 
-      {/* NEAREST */}
       <section className="nearest">
         <div>
           <h2>{t("nearest")}</h2>
@@ -183,12 +174,10 @@ function Home() {
         </div>
       </section>
 
-      {/* MAP */}
       <div className="map">
         <img src={map1} alt="map" />
       </div>
 
-      {/* FOOTER */}
       <footer className="footer">
         <div>
           <h3>yellowkitchen</h3>
@@ -219,7 +208,6 @@ function Home() {
   );
 }
 
-/* ================== LOGIN (НЕ ТРОГАЕМ) ================== */
 function Login() {
   const [isRegister, setIsRegister] = useState(false);
   const [name, setName] = useState("");
@@ -511,7 +499,6 @@ function Hot() {
   );
 }
 
-/* ================== APP ================== */
 export default function App() {
   const [lang, setLang] = useState("en");
 
